@@ -19,17 +19,17 @@ def transformar_audio_en_texto():
         r.pause_threshold = 0.8
 
         # Informar que comenzó la grabación
-        print("Ya puedes hablar")
+        print("Ya puede hablar")
 
         # Guardar lo que escuche como audio 
         audio = r.listen(origen)
 
         try:
             # Buscar en Google lo que haya escuchado
-            pedido = r.recognize_google(audio, language="es-col")
+            pedido = r.recognize_google(audio, language="es-ES")
 
             # Prueba de que pudo ingresa
-            print("Dijiste: " + pedido)
+            print("Ha dicho: " + pedido)
 
             # Devolver pedio 
             return pedido
@@ -38,7 +38,7 @@ def transformar_audio_en_texto():
         except sr.UnknownValueError:
 
             # Prueba quye no comprendiói el audio
-            print("Ups!, no entendí")
+            print("Lo siento, no le he entendido")
 
             #Devolver error
             return "Sigo esperando"
@@ -47,7 +47,7 @@ def transformar_audio_en_texto():
         except sr.RequestError:
 
             # Prueba quye no comprendiói el audio
-            print("Ups!, no hay servicio")
+            print("Lo siento, no hay servicio")
 
             #Devolver error
             return "Sigo esperando"
@@ -55,7 +55,7 @@ def transformar_audio_en_texto():
         # Error inesperado
         except:
             # Prueba quye no comprendiói el audio
-            print("Ups!, algo salió mal")
+            print("Lo siento, ha ocurrido un error")
 
             #Devolver error
             return "Sigo esperando"
@@ -119,7 +119,7 @@ def saludo_inicial():
         momento = 'Buenas tardes'
 
     # Decir el saludo
-    hablar(f'{momento}, soy Andromeda, tú asistente personal. Por favor, dime en qué te puedo ayudar')
+    hablar(f'{momento}, soy Andromeda, su asistente personal. Por favor, dígame en qué puedo ayudarle.')
 
 
 # Función central del asistente
@@ -138,13 +138,13 @@ def pedir_cosas():
         pedido = transformar_audio_en_texto().lower()
 
         if 'abrir youtube' in pedido: 
-            hablar('Con gusto, estoy abriendo youtube')
+            hablar('Con gusto, le abro YouTube.')
             webbrowser.open('https://www.youtube.com')
             continue
 
         elif 'abrir navegador' in pedido:
-            hablar('Claro, estoy en eso')
-            webbrowser.open('https//www.google.com')
+            hablar('Claro, en seguida abro el navegador.')
+            webbrowser.open('https://www.google.com')
             continue
 
         elif 'qué día es hoy' in pedido:
@@ -156,11 +156,11 @@ def pedir_cosas():
             continue
 
         elif 'busca en wikipedia' in pedido:
-            hablar('Buscando eso en wikipedia')
+            hablar('Buscando en Wikipedia.')
             pedido = pedido.replace('busca en wikipedia', '')
             wikipedia.set_lang('es')
             resultado = wikipedia.summary(pedido, sentences=1)
-            hablar('Wikipedia dice lo siguiente: ')
+            hablar('Wikipedia dice lo siguiente:')
             hablar(resultado)
             continue
 
@@ -168,10 +168,10 @@ def pedir_cosas():
             hablar('Ya mismo estoy en eso')
             pedido = pedido.replace('busca en internet', '')
             pywhatkit.search(pedido)
-            hablar('Esto es lo que he encontrado: ')
+            hablar('Esto es lo que he encontrado:')
 
         elif 'reproducir' in pedido:
-            hablar('Buena idea, ya comienzo a reproducirlo')
+            hablar('Buena idea, procedo a reproducirlo.')
             pywhatkit.playonyt(pedido)
             continue
 
@@ -180,7 +180,7 @@ def pedir_cosas():
             continue
 
         elif 'adiós' in pedido:
-            hablar("Me voy a descansar, cualquier cosa me avisas")
+            hablar("Me despido por ahora. Si necesita algo, avíseme.")
             break
 
 
